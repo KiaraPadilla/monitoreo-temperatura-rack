@@ -1,0 +1,13 @@
+services:
+  servicio_iot:
+    build: ./servicio_iot
+    env_file: .env
+    ports:
+      - "8000:8000"
+  # chatbot_ia:           # B: descomentar cuando exista su Dockerfile
+  #   build: ./chatbot_ia
+  #   env_file: .env
+  #   ports:
+  #     - "8501:8501"
+  #   depends_on:
+  #     - servicio_iot
