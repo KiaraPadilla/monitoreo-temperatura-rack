@@ -11,11 +11,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r servicio_iot/requirements.txt pytest httpx bandit
+      - run: pip install -r servicio_iot/requirements.txt pytest httpx bandit pyyaml
       - name: Pruebas automaticas
         run: python -m pytest -v
       - name: Control de seguridad (bandit)
         run: bandit -r servicio_iot/app
+      - name: Validar IaC
+        run: python iac/validar_iac.py
       - name: Construir imagen
         run: docker build -t servicio-iot ./servicio_iot
 

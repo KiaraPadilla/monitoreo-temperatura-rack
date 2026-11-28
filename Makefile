@@ -2,7 +2,7 @@ test:
 	python -m pytest
 
 validate-iac:
-	@echo "TODO (A): terraform -chdir=iac validate"
+	python iac/validar_iac.py
 
 run:
 	docker compose up --build
