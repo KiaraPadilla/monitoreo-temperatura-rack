@@ -7,4 +7,4 @@ def umbral() -> float:
 
 def supera_umbral(temperatura_c: float) -> bool:
     """Regla: alerta solo si la temperatura SUPERA el umbral (30,0 no alerta)."""
-    return temperatura_c > umbral()
+    return temperatura_c >= umbral()
