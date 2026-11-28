@@ -1,5 +1,5 @@
 test:
-	pytest
+	python -m pytest
 
 validate-iac:
 	@echo "TODO (A): terraform -chdir=iac validate"

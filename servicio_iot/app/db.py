@@ -5,7 +5,6 @@ import threading
 from contextlib import closing
 
 _lock = threading.Lock()
-_COLS = "lectura_id, equipo_id, temperatura_c, fecha, alerta, incidente_id"
 
 
 def _con() -> sqlite3.Connection:
@@ -30,7 +29,7 @@ def guardar(equipo_id: str, temperatura_c: float, alerta: bool, fecha: str,
     with _lock, closing(_con()) as c:
         if lectura_id:
             previa = c.execute(
-                f"SELECT {_COLS} FROM lecturas WHERE lectura_id = ?", (lectura_id,)
+                "SELECT * FROM lecturas WHERE lectura_id = ?", (lectura_id,)
             ).fetchone()
             if previa:
                 return _dict(previa)
@@ -50,12 +49,11 @@ def guardar(equipo_id: str, temperatura_c: float, alerta: bool, fecha: str,
 
 def lecturas() -> list[dict]:
     with _lock, closing(_con()) as c:
-        return [_dict(f) for f in c.execute(
-            "SELECT " + _COLS + " FROM lecturas ORDER BY rowid")]
+        return [_dict(f) for f in c.execute("SELECT * FROM lecturas ORDER BY rowid")]
 
 
 def incidente(incidente_id: str) -> dict | None:
     with _lock, closing(_con()) as c:
-        f = c.execute("SELECT " + _COLS + " FROM lecturas WHERE incidente_id = ?",
+        f = c.execute("SELECT * FROM lecturas WHERE incidente_id = ?",
                       (incidente_id,)).fetchone()
         return _dict(f) if f else None
