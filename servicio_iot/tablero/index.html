@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RACK-01 · Laboratorio TIC</title>
+<style>
+:root{--bg:#e8edef;--panel:#f7f9fa;--ink:#13222b;--mute:#5b6c75;--line:#c5d0d5;
+--ok:#1d6b52;--alert:#c4311d;--alert-bg:#fbe7e3;--accent:#0f4c64}
+@media (prefers-color-scheme:dark){:root{--bg:#0f181d;--panel:#16232a;--ink:#e6eef1;--mute:#93a6af;
+--line:#2b3d46;--ok:#4fc79f;--alert:#ff7a63;--alert-bg:#3a1c17;--accent:#7cc4e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+h1{font-size:22px;margin:0;font-weight:600}
+h2{font-size:16px;margin:0 0 10px;font-weight:600}
+.sub{color:var(--mute)}
+section{background:var(--panel);border:1px solid var(--line);padding:16px;margin-top:16px}
+.actual{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.temp{font-size:56px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.badge{display:inline-block;padding:2px 10px;font-weight:600;border:1px solid currentColor}
+.NORMAL{color:var(--ok)}.ALERTA{color:var(--alert)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.alerta td{background:var(--alert-bg)}
+svg{width:100%;height:auto;display:block}
+.vacio{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Monitoreo de racks · Laboratorio TIC</h1>
+  <span class="sub" id="regla">Se actualiza cada 2 s</span>
+</header>
+
+<section aria-live="polite">
+  <div class="actual">
+    <div class="temp" id="temp">—</div>
+    <div><span id="estado" class="badge">Sin lecturas</span>
+    <div class="sub" id="hora"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Temperatura por lectura</h2>
+  <svg id="grafico" viewBox="0 0 900 260" role="img" aria-label="Gráfico de temperatura"></svg>
+</section>
+
+<section>
+  <h2>Historial de lecturas</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Lectura</th><th>Equipo</th><th>Hora</th><th>°C</th><th>Estado</th><th>Incidente</th></tr></thead>
+    <tbody id="lecturas"><tr><td colspan="6" class="vacio">Esperando lecturas…</td></tr></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Incidentes</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Incidente</th><th>Equipo</th><th>Lectura</th><th>°C</th><th>Hora</th></tr></thead>
+    <tbody id="incidentes"><tr><td colspan="5" class="vacio">Sin incidentes</td></tr></tbody>
+  </table></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const hhmmss = iso => iso.slice(11, 19);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function grafico(L, umbral) {
+  const svg = $("grafico"); const W = 900, H = 260, P = 40;
+  if (!L.length) { svg.innerHTML = ""; return; }
+  const ts = L.map(l => l.temperatura_c);
+  const ref = umbral === null ? [] : [umbral];
+  const min = Math.floor(Math.min(...ts, ...ref) - 2), max = Math.ceil(Math.max(...ts, ...ref) + 2);
+  const x = i => P + (L.length === 1 ? 0 : i * (W - 2 * P) / (L.length - 1));
+  const y = t => H - P - (t - min) * (H - 2 * P) / (max - min);
+  let s = "";
+  if (umbral !== null) {
+    s += `<line x1="${P}" x2="${W - P}" y1="${y(umbral)}" y2="${y(umbral)}" stroke="${css("--alert")}" stroke-dasharray="6 4"/>`;
+    s += `<text x="${W - P}" y="${y(umbral) - 6}" text-anchor="end" fill="${css("--alert")}" font-size="13">umbral ${umbral} °C</text>`;
+  }
+  s += `<polyline fill="none" stroke="${css("--accent")}" stroke-width="2" points="${L.map((l, i) => x(i) + "," + y(l.temperatura_c)).join(" ")}"/>`;
+  L.forEach((l, i) => {
+    const c = l.alerta ? css("--alert") : css("--ok");
+    s += `<circle cx="${x(i)}" cy="${y(l.temperatura_c)}" r="5" fill="${c}"/>`;
+    s += `<text x="${x(i)}" y="${y(l.temperatura_c) - 10}" text-anchor="middle" fill="${css("--ink")}" font-size="12">${l.temperatura_c.toFixed(1)}</text>`;
+  });
+  svg.innerHTML = s;
+}
+
+async function refrescar() {
+  try {
+    const [L, h] = await Promise.all([fetch("/lecturas").then(r => r.json()), fetch("/health").then(r => r.json())]);
+    const umbral = h.umbral_c;
+    $("regla").textContent = (umbral === null ? "" : `Alerta si supera ${umbral} °C · `) + "se actualiza cada 2 s";
+    if (L.length) {
+      const u = L[L.length - 1];
+      $("temp").textContent = u.temperatura_c.toFixed(1) + " °C";
+      $("estado").textContent = u.alerta ? "Alerta" : "Normal";
+      $("estado").className = "badge " + (u.alerta ? "ALERTA" : "NORMAL");
+      $("hora").textContent = `${u.equipo_id} · última lectura ${hhmmss(u.fecha)}`;
+      $("lecturas").innerHTML = L.slice().reverse().map(l => `<tr class="${l.alerta ? "alerta" : ""}"><td>${l.lectura_id}</td><td>${l.equipo_id}</td><td>${hhmmss(l.fecha)}</td><td>${l.temperatura_c.toFixed(1)}</td><td class="${l.alerta ? "ALERTA" : "NORMAL"}">${l.alerta ? "Alerta" : "Normal"}</td><td>${l.incidente_id || "—"}</td></tr>`).join("");
+      const inc = L.filter(l => l.incidente_id);
+      if (inc.length) $("incidentes").innerHTML = inc.map(l => `<tr><td><b>${l.incidente_id}</b></td><td>${l.equipo_id}</td><td>${l.lectura_id}</td><td>${l.temperatura_c.toFixed(1)}</td><td>${hhmmss(l.fecha)}</td></tr>`).join("");
+    }
+    grafico(L, umbral);
+  } catch (e) { $("hora").textContent = "Sin conexión con el servicio"; }
+}
+refrescar(); setInterval(refrescar, 2000);
+</script>
+</body>
+</html>

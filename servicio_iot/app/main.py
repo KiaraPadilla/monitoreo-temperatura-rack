@@ -1,47 +1,54 @@
-from datetime import datetime, timezone, timedelta
+import os
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 
+from . import db
 from .reglas import supera_umbral
 
 app = FastAPI(title="Servicio IoT - Monitoreo de racks")
 
-LECTURAS: list[dict] = []   # TODO (A): reemplazar por SQLite
-INCIDENTES: dict[str, dict] = {}
 LIMA = timezone(timedelta(hours=-5))
+STATIC = Path(__file__).parent.parent / "tablero"
 
 
 class Lectura(BaseModel):
-    equipo_id: str
-    temperatura_c: float
+    equipo_id: str = Field(min_length=1, max_length=40)
+    temperatura_c: float = Field(ge=-50, le=150)
+    lectura_id: str | None = None   # opcional: el simulador manda LEC-001..005
+    fecha: str | None = None        # opcional, ISO 8601 con zona horaria
+
+
+@app.get("/")
+def tablero():
+    return FileResponse(STATIC / "index.html")
+
+
+@app.get("/health")
+def health():
+    umbral = os.getenv("UMBRAL_C")
+    return {"status": "ok", "umbral_c": float(umbral) if umbral else None}
 
 
 @app.post("/lecturas")
 def recibir_lectura(lectura: Lectura):
-    lec_id = f"LEC-{len(LECTURAS) + 1:03d}"
-    alerta = supera_umbral(lectura.temperatura_c)
-    registro = {
-        "lectura_id": lec_id,
-        "equipo_id": lectura.equipo_id,
-        "temperatura_c": lectura.temperatura_c,
-        "fecha": datetime.now(LIMA).isoformat(),
-        "alerta": alerta,
-        "incidente_id": None,
-    }
-    if alerta:
-        inc_id = f"INC-{len(INCIDENTES) + 1:03d}"
-        registro["incidente_id"] = inc_id
-        INCIDENTES[inc_id] = registro
-    LECTURAS.append(registro)
-    return registro
+    return db.guardar(
+        lectura.equipo_id,
+        lectura.temperatura_c,
+        supera_umbral(lectura.temperatura_c),
+        lectura.fecha or datetime.now(LIMA).isoformat(timespec="seconds"),
+        lectura.lectura_id,
+    )
 
 
 @app.get("/lecturas")
 def listar_lecturas():
-    return LECTURAS
+    return db.lecturas()
 
 
 @app.get("/incidentes/{incidente_id}")
 def obtener_incidente(incidente_id: str):
-    return INCIDENTES.get(incidente_id, {"error": "INCIDENTE_NO_ENCONTRADO"})
+    return db.incidente(incidente_id) or {"error": "INCIDENTE_NO_ENCONTRADO"}
