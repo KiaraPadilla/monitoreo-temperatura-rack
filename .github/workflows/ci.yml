@@ -21,4 +21,4 @@ jobs:
     needs: pruebas
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Despliegue simulado: solo se ejecuta si pasaron pruebas y seguridad"
+            - run: 'echo "Despliegue simulado: solo se ejecuta si pasaron pruebas y seguridad"'
