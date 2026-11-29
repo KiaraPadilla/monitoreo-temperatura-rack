@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r servicio_iot/requirements.txt pytest bandit
+      - run: pip install -r servicio_iot/requirements.txt -r chatbot_ia/requirements.txt pytest bandit
       - name: Pruebas automaticas
         run: pytest
       - name: Control de seguridad (bandit)
