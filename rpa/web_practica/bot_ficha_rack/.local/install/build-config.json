@@ -1,9 +1,0 @@
-{
-  "Version": "1.0",
-  "IncludeWorkflows": [
-    "Web.xaml"
-  ],
-  "EntryWorkflows": [
-    "Web.xaml"
-  ]
-}

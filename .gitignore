@@ -7,3 +7,6 @@ __pycache__/
 .terraform/
 *.tfstate*
 *.db
+rpa/uipath/**/.local/
+rpa/uipath/**/.screenshots/
+rpa/uipath/**/.storage/
