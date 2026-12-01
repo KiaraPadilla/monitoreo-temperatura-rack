@@ -19,7 +19,7 @@ jobs:
       - name: Validar IaC
         run: python iac/validar_iac.py
       - name: Construir imagen
-        run: docker build -t servicio-iot ./servicio_iot
+        run: docker build -f servicio_iot/Dockerfile -t servicio-iot .
 
   despliegue_simulado:
     needs: pruebas
