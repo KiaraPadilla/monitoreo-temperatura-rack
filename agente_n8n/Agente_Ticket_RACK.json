@@ -1,0 +1,374 @@
+{
+  "name": "Agente_Ticket_RACK",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ficha-ticket",
+        "options": {}
+      },
+      "id": "ba20014a-b8a1-469e-8a96-56d1f36e4975",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -288,
+        224
+      ],
+      "webhookId": "900f9874-d814-4b8f-b90e-7f32e28d0307"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $('Webhook').first().json.body || {};\nconst equipoPedido = body.equipo_id;\nconst temperatura_c = body.temperatura_c;\nconst incidente_id = body.incidente_id;\n\n// Respuesta del agente (JSON con la ficha)\nconst salida = $json.output || '';\nlet ficha = {};\ntry {\n  ficha = JSON.parse(salida.replace(/```json|```/g, '').trim());\n} catch (e) {\n  ficha = { estado: 'FICHA_NO_ENCONTRADA' };\n}\n\nlet estado_consulta = 'OK';\nlet codigo_excepcion = '';\nif (ficha.equipo_id !== equipoPedido || ficha.estado === 'FICHA_NO_ENCONTRADA') {\n  estado_consulta = 'FICHA_NO_ENCONTRADA';\n  codigo_excepcion = 'FICHA_NO_ENCONTRADA';\n} else if (!ficha.ubicacion || !ficha.cola_atencion || ficha.estado === 'FICHA_INCOMPLETA') {\n  estado_consulta = 'FICHA_INCOMPLETA';\n  codigo_excepcion = 'FICHA_INCOMPLETA';\n}\n\nconst tempTxt = String(temperatura_c).replace('.', ',');\n\nreturn [{ json: {\n  equipo_id: equipoPedido,\n  incidente_id,\n  temperatura_c,\n  resumen: `${equipoPedido} reporta ${tempTxt} °C, sobre el umbral de 30 °C.`,\n  ubicacion: ficha.ubicacion || '',\n  cola_atencion: ficha.cola_atencion || '',\n  estado_consulta,\n  codigo_excepcion,\n  ficha_ok: estado_consulta === 'OK'\n}}];"
+      },
+      "id": "398019ce-754e-4a15-aebd-413f5bff0a42",
+      "name": "consultar_ficha",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-1",
+              "leftValue": "={{ $json.ficha_ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5a46ead2-8923-47f3-bc0e-7a010f89bdb9",
+      "name": "ficha_valida",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nconst fecha = new Date(Date.now() - 5 * 3600 * 1000).toISOString().replace('Z', '-05:00');\nreturn [{ json: {\n  equipo_id: d.equipo_id,\n  incidente_id: d.incidente_id,\n  estado: 'REVISION',\n  codigo_excepcion: d.codigo_excepcion,\n  detalle: 'No se crea ticket. Caso derivado a revision manual.',\n  fecha: fecha\n}}];"
+      },
+      "id": "04663e16-b726-465c-bb8e-869c1b89b900",
+      "name": "excepcion_revision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Aprobacion de ticket",
+        "formDescription": "Revisa el incidente y decide si se crea el ticket de soporte.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Aprobar"
+                  },
+                  {
+                    "option": "Rechazar"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Aprobado por",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6af5231-a792-4bb9-afe3-a5555e5386d7",
+      "name": "aprobacion_humana",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1008,
+        96
+      ],
+      "webhookId": "95227fa4-7874-4506-834c-2e26ac932573"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-2",
+              "leftValue": "={{ $json['Decision'] }}",
+              "rightValue": "Aprobar",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "808c16f8-bdb1-4523-b9c4-c6d0d6df45cf",
+      "name": "aprobado",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1216,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const datos = $('consultar_ficha').first().json;\nconst aprobador = String($input.first().json['Aprobado por'] || '').trim();\nif (!aprobador) { throw new Error('Sin aprobador: no se crea el ticket'); }\nconst fecha = new Date(Date.now() - 5 * 3600 * 1000).toISOString().replace('Z', '-05:00');\nreturn [{ json: {\n  ticket_id: 'TCK-001',\n  incidente_id: datos.incidente_id,\n  equipo_id: datos.equipo_id,\n  estado: 'CREADO',\n  fecha: fecha,\n  aprobado_por: aprobador,\n  ubicacion: datos.ubicacion,\n  cola_atencion: datos.cola_atencion,\n  temperatura_c: datos.temperatura_c,\n  resumen: datos.resumen,\n  modo: 'SIMULADO'\n}}];"
+      },
+      "id": "767ae9a3-2d32-4482-b3d9-06885ec19dc0",
+      "name": "registrar_ticket_simulado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const datos = $('consultar_ficha').first().json;\nconst fecha = new Date(Date.now() - 5 * 3600 * 1000).toISOString().replace('Z', '-05:00');\nreturn [{ json: {\n  equipo_id: datos.equipo_id,\n  incidente_id: datos.incidente_id,\n  estado: 'RECHAZADO',\n  detalle: 'El encargado no aprobo el ticket.',\n  fecha: fecha\n}}];"
+      },
+      "id": "462261ce-e9bf-4af7-a968-5db0ebafd0cf",
+      "name": "ticket_rechazado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\n// Copia este enlace y abrelo en el navegador para aprobar o rechazar.\nreturn [{ json: { ...d, form_url: $execution.resumeFormUrl } }];"
+      },
+      "id": "46eaab98-1134-4397-a93c-51aea50519da",
+      "name": "mostrar_form_url",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Equipo a consultar: {{ $json.body.equipo_id }}",
+        "options": {
+          "systemMessage": "Eres un asistente que consulta la ficha de un rack. Recibes un equipo_id.\nUsa la herramienta para leer la ficha de racks y busca ese equipo.\nResponde SOLO con un JSON, sin texto adicional ni comillas de código:\n{\"equipo_id\": \"...\", \"ubicacion\": \"...\", \"cola_atencion\": \"...\", \"estado\": \"OK\"}\nSi el equipo no existe, responde:\n{\"equipo_id\": \"...\", \"ubicacion\": \"\", \"cola_atencion\": \"\", \"estado\": \"FICHA_NO_ENCONTRADA\"}\nSi la ficha está incompleta, usa estado \"FICHA_INCOMPLETA\".\nNunca uses la ficha de otro equipo."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -16,
+        224
+      ],
+      "id": "060484db-d771-4f2e-82c1-2ddc37f69b26",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        448
+      ],
+      "id": "97bfd578-ed6d-45be-b48f-cae0c8c7c7c6",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "BLfELrxMhQX04pEM",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "\"Devuelve el CSV con la ficha de los racks: equipo_id, ubicacion, cola_atencion, estado_consulta\"",
+        "url": "https://raw.githubusercontent.com/KiaraPadilla/monitoreo-temperatura-rack/c-rpa-agente/rpa/salida/ficha_rack.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        48,
+        464
+      ],
+      "id": "c2f0bb8f-c75c-46d7-ad74-bb341de82697",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_ficha": {
+      "main": [
+        [
+          {
+            "node": "ficha_valida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ficha_valida": {
+      "main": [
+        [
+          {
+            "node": "mostrar_form_url",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "excepcion_revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aprobacion_humana": {
+      "main": [
+        [
+          {
+            "node": "aprobado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aprobado": {
+      "main": [
+        [
+          {
+            "node": "registrar_ticket_simulado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ticket_rechazado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mostrar_form_url": {
+      "main": [
+        [
+          {
+            "node": "aprobacion_humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "consultar_ficha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "842bac41-e898-4c3a-8b16-85b2e5878e42",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "451628c7a7c5883934d40e4f8376238f45b62a3ba1905a1340ca4699f428996e"
+  },
+  "nodeGroups": [],
+  "id": "cROQSmML6c1rAt3Z",
+  "tags": []
+}
