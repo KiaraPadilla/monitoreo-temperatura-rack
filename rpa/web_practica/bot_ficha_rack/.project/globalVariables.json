@@ -1,0 +1,34 @@
+[
+  {
+    "Constant": false,
+    "Name": "ids",
+    "TypeFullyQualifiedName": "System.String[], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "UnresolvedTypeFullyQualifiedName": null,
+    "Expression": "{\"RACK-01\", \"RACK-02\", \"RACK-99\"}",
+    "IsLiteral": false
+  },
+  {
+    "Constant": false,
+    "Name": "csvTexto",
+    "TypeFullyQualifiedName": "System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "UnresolvedTypeFullyQualifiedName": null,
+    "Expression": "",
+    "IsLiteral": false
+  },
+  {
+    "Constant": false,
+    "Name": "dtFichas",
+    "TypeFullyQualifiedName": "System.Data.DataTable, System.Data.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "UnresolvedTypeFullyQualifiedName": null,
+    "Expression": "",
+    "IsLiteral": false
+  },
+  {
+    "Constant": false,
+    "Name": "cola",
+    "TypeFullyQualifiedName": "System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "UnresolvedTypeFullyQualifiedName": null,
+    "Expression": "",
+    "IsLiteral": false
+  }
+]

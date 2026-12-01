@@ -1,0 +1,14 @@
+﻿{
+  "Name": "LAB-02",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "Rjwj0_7WKkuVO7ZSxJdMlQ",
+  "Reference": "mmDd7ewAvEKDfsCSg-ychw/Rjwj0_7WKkuVO7ZSxJdMlQ",
+  "ParentRef": "mmDd7ewAvEKDfsCSg-ychw/-Q-ATGef4ECOSpUxRuCFBw",
+  "Created": "2026-12-01T20:15:56.5351702Z",
+  "Updated": "2026-12-01T20:15:56.5351702Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.8.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

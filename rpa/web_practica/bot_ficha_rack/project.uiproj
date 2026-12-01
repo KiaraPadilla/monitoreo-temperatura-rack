@@ -1,0 +1,6 @@
+{
+  "Name": "bot_ficha_rack",
+  "ProjectType": "Process",
+  "Description": "Proceso en blanco",
+  "MainFile": "Main.xaml"
+}
