@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de racks – Laboratorio TIC</title>
+<style>
+  :root {
+    --fondo: #f3f5f7;
+    --superficie: #ffffff;
+    --texto: #1b2733;
+    --suave: #5d6b78;
+    --linea: #d5dce3;
+    --acento: #0d5c63;
+    --acento-texto: #ffffff;
+    --error-fondo: #fdecea;
+    --error-texto: #8a1c14;
+    --aviso-fondo: #fff4d6;
+    --aviso-texto: #6b4b00;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #12181d;
+      --superficie: #1b242b;
+      --texto: #e6ecf1;
+      --suave: #9aa8b4;
+      --linea: #33414d;
+      --acento: #4fb3bd;
+      --acento-texto: #0b1316;
+      --error-fondo: #3a1916;
+      --error-texto: #ffb4ab;
+      --aviso-fondo: #3a2f0f;
+      --aviso-texto: #f2d98a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--suave); margin: 0 0 24px; }
+  .panel {
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .fila-busqueda { display: flex; gap: 8px; }
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+  }
+  button {
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--acento-texto);
+    background: var(--acento);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  input:focus-visible, button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .ayuda { color: var(--suave); font-size: 0.9rem; margin: 8px 0 0; }
+  #resultado { margin-top: 24px; }
+  #resultado[hidden] { display: none; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); }
+  th { width: 38%; color: var(--suave); font-weight: 600; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  .valor:empty::before { content: "sin dato"; color: var(--suave); font-style: italic; }
+  .mensaje { padding: 12px 14px; border-radius: 6px; font-weight: 600; }
+  .mensaje.error { background: var(--error-fondo); color: var(--error-texto); }
+  .mensaje.aviso { background: var(--aviso-fondo); color: var(--aviso-texto); margin-top: 12px; }
+  .mensaje[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Catálogo de racks</h1>
+  <p class="sub">Laboratorio TIC. Busca un rack por su ID para ver su ficha.</p>
+
+  <section class="panel">
+    <form id="form-busqueda" autocomplete="off">
+      <label for="buscador">ID del equipo</label>
+      <div class="fila-busqueda">
+        <input type="text" id="buscador" name="buscador" placeholder="Por ejemplo, RACK-01">
+        <button type="submit" id="btn-buscar">Buscar</button>
+      </div>
+      <p class="ayuda">Formato: RACK-NN.</p>
+    </form>
+
+    <div id="resultado" hidden>
+      <table id="tabla-ficha">
+        <tbody>
+          <tr><th>Equipo</th><td id="f-equipo" class="valor"></td></tr>
+          <tr><th>Ubicación</th><td id="f-ubicacion" class="valor"></td></tr>
+          <tr><th>Cola de atención</th><td id="f-cola" class="valor"></td></tr>
+        </tbody>
+      </table>
+      <div id="mensaje-aviso" class="mensaje aviso" hidden>La ficha está incompleta. Faltan datos.</div>
+    </div>
+
+    <div id="mensaje-error" class="mensaje error" role="alert" hidden></div>
+  </section>
+</main>
+
+<script>
+  // Datos ficticios de práctica.
+  // RACK-01: ficha completa. RACK-02: ficha incompleta (sin cola de atención).
+  // Cualquier otro ID, por ejemplo RACK-99, no existe en el catálogo.
+  const CATALOGO = {
+    "RACK-01": { ubicacion: "LAB-02", cola: "Soporte de infraestructura" },
+    "RACK-02": { ubicacion: "LAB-03", cola: "" }
+  };
+
+  const form = document.getElementById("form-busqueda");
+  const buscador = document.getElementById("buscador");
+  const resultado = document.getElementById("resultado");
+  const msgError = document.getElementById("mensaje-error");
+  const msgAviso = document.getElementById("mensaje-aviso");
+
+  function limpiar() {
+    resultado.hidden = true;
+    msgAviso.hidden = true;
+    msgError.hidden = true;
+    msgError.textContent = "";
+    ["f-equipo", "f-ubicacion", "f-cola"].forEach(function (id) {
+      document.getElementById(id).textContent = "";
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    limpiar();
+    const id = buscador.value.trim().toUpperCase();
+    if (!id) {
+      msgError.textContent = "Escribe el ID del equipo.";
+      msgError.hidden = false;
+      return;
+    }
+    const ficha = CATALOGO[id];
+    if (!ficha) {
+      msgError.textContent = "Equipo no encontrado: " + id;
+      msgError.hidden = false;
+      return;
+    }
+    document.getElementById("f-equipo").textContent = id;
+    document.getElementById("f-ubicacion").textContent = ficha.ubicacion;
+    document.getElementById("f-cola").textContent = ficha.cola;
+    if (!ficha.ubicacion || !ficha.cola) { msgAviso.hidden = false; }
+    resultado.hidden = false;
+  });
+</script>
+</body>
+</html>
