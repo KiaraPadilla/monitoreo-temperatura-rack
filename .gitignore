@@ -7,3 +7,5 @@ __pycache__/
 .terraform/
 *.tfstate*
 *.db
+data/tickets.csv
+data/excepciones.csv
