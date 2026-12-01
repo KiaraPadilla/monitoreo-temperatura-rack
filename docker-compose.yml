@@ -10,10 +10,17 @@ services:
       - "8000:8000"
     volumes:
       - ./data:/app/data
-  # chatbot_ia:           # B: descomentar cuando exista su Dockerfile
-  #   build: ./chatbot_ia
-  #   env_file: .env
-  #   ports:
-  #     - "8501:8501"
-  #   depends_on:
-  #     - servicio_iot
+
+  chatbot_ia:
+    build:
+      context: .
+      dockerfile: chatbot_ia/Dockerfile
+    env_file: .env
+    environment:
+      TZ: America/Lima
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - servicio_iot
