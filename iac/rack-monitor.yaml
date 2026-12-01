@@ -1,0 +1,56 @@
+# IaC declarativa del servicio IoT: configuración, despliegue y servicio.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: servicio-iot-config
+  labels:
+    app: servicio-iot
+data:
+  UMBRAL_C: "30"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: servicio-iot
+  labels:
+    app: servicio-iot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: servicio-iot
+  template:
+    metadata:
+      labels:
+        app: servicio-iot
+    spec:
+      containers:
+        - name: servicio-iot
+          image: servicio-iot:1.0.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: servicio-iot-config
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: servicio-iot
+spec:
+  selector:
+    app: servicio-iot
+  ports:
+    - port: 8000
+      targetPort: 8000
