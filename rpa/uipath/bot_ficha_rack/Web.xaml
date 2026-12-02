@@ -1,0 +1,291 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Web" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Web_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>Windows.Win32.Foundation</x:String>
+      <x:String>Windows.Win32.Graphics.GdiPlus</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Vision.OCR</x:String>
+      <x:String>UiPath.OCR.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.OCR.Contracts</x:String>
+      <x:String>UiPath.Shared.Telemetry</x:String>
+      <x:String>UiPath.OCR.Contracts.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Vision.Core</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Contracts</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Web" sap:VirtualizedContainerService.HintSize="622,3096.5" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="estado" />
+      <Variable x:TypeArguments="sd2:DataTable" Name="dt" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:BuildDataTable DataTable="[dt]" DisplayName="Crear tabla de datos" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;equipo_id&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;ubicacion&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;cola_atencion&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;estado_consulta&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;  &lt;TableName&gt;&#xA;    &lt;cola_atencion /&gt;&#xA;  &lt;/TableName&gt;&#xA;&lt;/NewDataSet&gt;" />
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Catálogo de racks – Laboratorio TIC" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="488,2981.5" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" ScopeGuid="b357c146-c6f6-40fb-89af-2d14a1344974" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Hacer" sap:VirtualizedContainerService.HintSize="486,2786.5" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="variable1" />
+              <Variable x:TypeArguments="x:String" Name="ubicacion" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign DisplayName="Asignar" sap:VirtualizedContainerService.HintSize="452,176" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[csvTexto]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["equipo_id,ubicacion,cola_atencion,estado_consulta" + vbCrLf]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,2383" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[ids]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="x:String">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:String" Name="CurrentItem" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,2251.5" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="Asignar" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="Assign_1">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[ubicacion]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Asignar" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="Assign_2">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[cola]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Asignar" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="Assign_3">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[estado]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Clic 'ID del equipo'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194.5" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="b357c146-c6f6-40fb-89af-2d14a1344974" Version="V5">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="" DesignTimeRectangle="187, 456, 1116, 48" DesignTimeScaleFactor="2" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='ID del equipo' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='ID del equipo' /&gt;" Guid="c11d4ad2-b107-47de-9618-4eb02ca7e895" InformativeScreenshot="b60992fd28f9c382206f51a99ad73029.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Catálogo de racks – Laboratorio TIC' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.PointOffset>
+                            <uix:PointOffset />
+                          </uix:TargetAnchorable.PointOffset>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Escribir en 'ID del equipo'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,247" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="b357c146-c6f6-40fb-89af-2d14a1344974" Text="[CurrentItem.ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="" DesignTimeRectangle="187, 516, 933, 92" DesignTimeScaleFactor="2" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='buscador' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='buscador' tag='INPUT' type='text' class='' placeholder='Por ejemplo, RACK-01' aaname='ID del equipo' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="8ee4c9ff-8f81-4adb-afa8-db8be8cdb5be" InformativeScreenshot="58c0acab5e646ca61923534569876814.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Catálogo de racks – Laboratorio TIC' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="187, 456, 1116, 48" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='ID del equipo' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='ID del equipo' /&gt;" Guid="010d4414-049b-4b72-b47d-621b056c35e4" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                          <uix:TargetAnchorable.PointOffset>
+                            <uix:PointOffset />
+                          </uix:TargetAnchorable.PointOffset>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Clic 'Buscar'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194.5" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="b357c146-c6f6-40fb-89af-2d14a1344974" Version="V5">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="" DesignTimeRectangle="1136, 516, 167, 92" DesignTimeScaleFactor="2" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='btn-buscar' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl id='btn-buscar' tag='BUTTON' type='submit' class='' aaname='Buscar' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Buscar' /&gt;" Guid="8b15f69c-c0b3-476a-94a3-852c7b53e0c9" InformativeScreenshot="5f5c46968f332f82d4908bb77e7997ad.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Catálogo de racks – Laboratorio TIC' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.PointOffset>
+                            <uix:PointOffset />
+                          </uix:TargetAnchorable.PointOffset>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NGetText DisplayName="Obtener texto 'LAB-02'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NGetText_3" ScopeIdentifier="b357c146-c6f6-40fb-89af-2d14a1344974" TextString="[ubicacion]" Version="V5">
+                      <uix:NGetText.Target>
+                        <uix:TargetAnchorable BrowserURL="" ContentHash="RB5KTWao8EOpq3ye4HdvhA" DesignTimeRectangle="611, 804, 692, 90" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='tabla-ficha' tag='TABLE' /&gt;&lt;webctrl id='f-ubicacion' tableRow='2' tag='TD' /&gt;" Guid="102939fb-0e7d-4785-8bb8-040fba19eb9c" InformativeScreenshot="fd2e1016b883201b40899b6a6c321d19.jpg" Reference="mmDd7ewAvEKDfsCSg-ychw/Rjwj0_7WKkuVO7ZSxJdMlQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Catálogo de racks – Laboratorio TIC' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NGetText.Target>
+                    </uix:NGetText>
+                    <uix:NGetText DisplayName="Obtener texto 'Soporte de infraestruct…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NGetText_4" ScopeIdentifier="b357c146-c6f6-40fb-89af-2d14a1344974" TextString="[cola]" Version="V5">
+                      <uix:NGetText.Target>
+                        <uix:TargetAnchorable BrowserURL="" ContentHash="eVC1bFsMQU2IOlFKkjpPmQ" DesignTimeRectangle="611, 894, 692, 89" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='tabla-ficha' tag='TABLE' /&gt;&lt;webctrl id='f-cola' tableRow='3' tag='TD' /&gt;" Guid="cb058c9b-56e5-44aa-9707-f7abf6fbe89f" InformativeScreenshot="1f9fb05c357b701371ba9041ebe7f1f1.jpg" Reference="mmDd7ewAvEKDfsCSg-ychw/g4VhoM_OqEalD3r2qb6lCQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Catálogo de racks – Laboratorio TIC' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NGetText.Target>
+                    </uix:NGetText>
+                    <Assign DisplayName="Asignar" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="Assign_6">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[estado]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(ubicacion) AndAlso String.IsNullOrWhiteSpace(cola), "FICHA_NO_ENCONTRADA", If(String.IsNullOrWhiteSpace(ubicacion) OrElse String.IsNullOrWhiteSpace(cola), "FICHA_INCOMPLETA", "OK"))]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Registrar mensaje" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[CurrentItem]" />
+                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{CurrentItem, ubicacion, cola, estado}]" DataTable="[dt]" DisplayName="Añadir fila de datos" sap:VirtualizedContainerService.HintSize="416,222.5" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                    <Assign DisplayName="Asignar" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="Assign_5">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[csvTexto]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[csvTexto + CurrentItem.ToString + "," + ubicacion + "," + cola + "," + estado + vbCrLf]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+            </ui:ForEach>
+            <ui:WriteTextFile FileName="{x:Null}" Output="{x:Null}" DisplayName="Escribir archivo de texto" File="[LocalResource.FromPath(&quot;C:\\Users\\Usuario\\monitoreo-temperatura-rack\\rpa\\salida\\ficha_rack.csv&quot;)]" sap:VirtualizedContainerService.HintSize="452,167.5" sap2010:WorkflowViewState.IdRef="WriteTextFile_2" Text="[csvTexto]" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="8, 17, 1489, 1466" BrowserType="Chrome" ContentHash="dy1roPa6hkS8-eu0U6xbFg" IconBase64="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" InformativeScreenshot="f8810b6c0d65bc7401abab40fc7b6e9d.jpg" Reference="mmDd7ewAvEKDfsCSg-ychw/-Q-ATGef4ECOSpUxRuCFBw" Selector="&lt;html app='chrome.exe' title='Catálogo de racks – Laboratorio TIC' /&gt;" Url="file:///C:/Users/Usuario/monitoreo-temperatura-rack/rpa/web_practica/index.html" Version="V3">
+          <uix:TargetApp.SapInfo>
+            <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+          </uix:TargetApp.SapInfo>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

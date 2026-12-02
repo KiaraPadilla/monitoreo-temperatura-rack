@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome Catálogo de racks – Laboratorio TIC",
+  "Type": "Screen",
+  "Id": "-Q-ATGef4ECOSpUxRuCFBw",
+  "Reference": "mmDd7ewAvEKDfsCSg-ychw/-Q-ATGef4ECOSpUxRuCFBw",
+  "ParentRef": "mmDd7ewAvEKDfsCSg-ychw/vhsKK4QBGky9k70H7ixvtg",
+  "Created": "2026-12-01T20:15:56.3370871Z",
+  "Updated": "2026-12-01T20:15:56.3370871Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.8.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

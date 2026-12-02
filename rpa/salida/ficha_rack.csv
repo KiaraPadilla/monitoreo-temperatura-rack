@@ -1,0 +1,4 @@
+equipo_id,ubicacion,cola_atencion,estado_consulta
+RACK-01,LAB-02,Soporte de infraestructura,OK
+RACK-02,LAB-03,,FICHA_INCOMPLETA
+RACK-99,,,FICHA_NO_ENCONTRADA

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Soporte de infraestruct…",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "g4VhoM_OqEalD3r2qb6lCQ",
+  "Reference": "mmDd7ewAvEKDfsCSg-ychw/g4VhoM_OqEalD3r2qb6lCQ",
+  "ParentRef": "mmDd7ewAvEKDfsCSg-ychw/-Q-ATGef4ECOSpUxRuCFBw",
+  "Created": "2026-12-01T20:34:13.7273037Z",
+  "Updated": "2026-12-01T20:34:13.7273037Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.8.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
