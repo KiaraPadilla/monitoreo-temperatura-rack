@@ -1,0 +1,14 @@
+.git
+.github
+**/.env
+evidencias
+docs
+tests
+rpa
+agente_n8n
+video
+iac
+data/notas_voz
+**/__pycache__
+**/.pytest_cache
+*.db

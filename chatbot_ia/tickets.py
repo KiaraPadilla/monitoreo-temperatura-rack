@@ -67,3 +67,7 @@ def registrar_ticket(payload: dict, aprobado_por: str,
                             aprobado_por.strip(), fecha])
     return {"ticket_id": ticket_id, "incidente_id": datos.incidente_id,
             "estado": "CREADO", "fecha": fecha}
+    
+def _ahora() -> str:
+    lima = datetime.timezone(datetime.timedelta(hours=-5))
+    return datetime.datetime.now(lima).isoformat()

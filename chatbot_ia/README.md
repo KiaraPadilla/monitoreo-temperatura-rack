@@ -103,3 +103,13 @@ Incluyen el esquema JSON (`tests/test_esquema_json.py`), el registro de tickets 
 ## Evidencias
 
 Capturas y resultados en `../evidencias/ia/`: JSON validado, ticket creado, rechazo sin aprobación, equipo sin ficha, revisión, CSV de tickets y excepciones, transcripción de audio y comparación de prompts.
+
+## Ejecutar con Docker
+
+Desde la raíz del repositorio, con el archivo `.env` creado a partir de `.env.example` y tus claves reales de OpenRouter y Groq:
+
+```bash
+docker compose up --build chatbot_ia
+```
+
+La app queda en http://localhost:8501. Los archivos `data/tickets.csv` y `data/excepciones.csv` se escriben en tu carpeta `data/` (volumen montado). Para levantar el servicio IoT y el chatbot juntos: `docker compose up --build`.

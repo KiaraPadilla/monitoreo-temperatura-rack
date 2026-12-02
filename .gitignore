@@ -10,3 +10,5 @@ __pycache__/
 rpa/uipath/**/.local/
 rpa/uipath/**/.screenshots/
 rpa/uipath/**/.storage/
+data/tickets.csv
+data/excepciones.csv
