@@ -38,7 +38,7 @@ if "resultado" in st.session_state:
     st.write(f"**Clasificación:** {clasif}")
     st.write(f"**Acción sugerida:** {accion}")
     if ficha is None:
-        st.warning("El equipo no tiene ficha: irá a revisión, no se creará ticket.")
+        st.warning("El equipo no tiene una ficha válida (no encontrada o incompleta): irá a revisión, no se creará ticket.")
 
     st.subheader("3. Aprobación humana")
     aprobador = st.text_input("Nombre de quien aprueba")
