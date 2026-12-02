@@ -41,6 +41,22 @@ def buscar_ficha(equipo_id: str, ruta: Path = None):
     return None
 
 
+def motivo_ficha(ficha):
+    """None si la ficha sirve; si no, el codigo de excepcion del contrato.
+
+    Entiende la salida del bot de RPA (columna estado_consulta) y tambien
+    el CSV de ejemplo, que no tiene esa columna.
+    """
+    if ficha is None:
+        return "FICHA_NO_ENCONTRADA"
+    estado = (ficha.get("estado_consulta") or "OK").strip()
+    if estado == "FICHA_NO_ENCONTRADA":
+        return "FICHA_NO_ENCONTRADA"
+    if estado == "FICHA_INCOMPLETA" or not (ficha.get("cola_atencion") or "").strip():
+        return "FICHA_INCOMPLETA"
+    return None
+
+
 def registrar_ticket(payload: dict, aprobado_por: str,
                      ruta_tickets: Path = None, ruta_excepciones: Path = None,
                      ruta_fichas: Path = None) -> dict:
@@ -53,11 +69,12 @@ def registrar_ticket(payload: dict, aprobado_por: str,
     datos = TicketPayload(**payload)  # valida; lanza ValidationError si falla
 
     ficha = buscar_ficha(datos.equipo_id, ruta_fichas)
-    if ficha is None:
+    motivo = motivo_ficha(ficha)
+    if motivo:
         _agregar(ruta_excepciones, [datos.incidente_id, datos.equipo_id,
-                                    "FICHA_NO_ENCONTRADA", _ahora()])
+                                    motivo, _ahora()])
         return {"ticket_id": None, "incidente_id": datos.incidente_id,
-                "estado": "REVISION", "motivo": "FICHA_NO_ENCONTRADA",
+                "estado": "REVISION", "motivo": motivo,
                 "fecha": _ahora()}
 
     ticket_id = f"TCK-{_siguiente(ruta_tickets):03d}"

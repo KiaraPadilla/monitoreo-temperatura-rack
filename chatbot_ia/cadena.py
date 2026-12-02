@@ -1,11 +1,13 @@
 """Cadena de 3 pasos: extraer/resumir -> clasificar -> accion sugerida."""
 from esquema_ticket import TicketPayload
 from llm import llamar_llm, cargar_prompt, extraer_json
-from tickets import buscar_ficha
+from tickets import buscar_ficha, motivo_ficha
 
 
 def paso1_extraer(transcripcion: str, equipo_hint: str, version: str = "v2_few_shot.txt"):
     ficha = buscar_ficha(equipo_hint) if equipo_hint else None
+    if motivo_ficha(ficha):        # no encontrada o incompleta: no se usa
+        ficha = None
     cola = ficha["cola_atencion"] if ficha else "SIN_FICHA"
     salida = extraer_json(llamar_llm(cargar_prompt(version, transcripcion, cola)))
     return salida, ficha
